@@ -38,7 +38,7 @@ export const PHONE_PATTERN = /^\+374\d{8}$/;
 export const MIN_NAME_LENGTH = 2;
 
 export const SITE_NAME = "Lord & Blade";
-export const SITE_TAGLINE = "Արհեստավարժ barber shop-եր մեկ տեղում";
+export const SITE_TAGLINE = "Արհեստավարժ barber shop-եր՝ մեկ հարթակում";
 
 /** Hero carousel background images (rotated on the home page). */
 export const HERO_IMAGES: readonly string[] = [
