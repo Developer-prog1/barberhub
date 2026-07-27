@@ -1,22 +1,62 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0e0e10;
-  --color-ink-soft: #16161a;
-  --color-panel: #1c1c22;
-  --color-line: #2a2a31;
-  --color-gold: #c8a24a;
-  --color-gold-soft: #e3c777;
-  --color-cream: #f5f1e8;
-  --color-muted: #9b9aa3;
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-cream: var(--cream);
+  --color-muted: var(--muted);
+  --color-on-gold: var(--on-gold);
+  --color-scrim: var(--scrim);
+  --color-on-scrim: var(--on-scrim);
 
   --font-display: "Georgia", "Times New Roman", serif;
 
   --radius-card: 1rem;
 }
 
-:root {
+:root,
+[data-theme="dark"] {
   color-scheme: dark;
+  --ink: #0e0e10;
+  --ink-soft: #16161a;
+  --panel: #1c1c22;
+  --line: #2a2a31;
+  --gold: #c8a24a;
+  --gold-soft: #e3c777;
+  --cream: #f5f1e8;
+  --muted: #9b9aa3;
+  --on-gold: #0e0e10;
+  --scrim: #0e0e10;
+  --on-scrim: #f5f1e8;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ink: #f3efe6;
+  --ink-soft: #faf8f3;
+  --panel: #ffffff;
+  --line: #ddd6c8;
+  --gold: #a8842f;
+  --gold-soft: #c8a24a;
+  --cream: #1a1814;
+  --muted: #6b6560;
+  --on-gold: #0e0e10;
+  --scrim: #0e0e10;
+  --on-scrim: #f5f1e8;
+}
+
+/* Photo / cover sections stay dark-readable in both themes */
+.on-media {
+  color: var(--on-scrim);
+  --cream: var(--on-scrim);
+  --muted: #b5b4bc;
+  --ink: var(--scrim);
+  --line: #3a3a42;
+  --panel: #1c1c22;
 }
 
 html {
@@ -24,15 +64,18 @@ html {
 }
 
 body {
-  background-color: var(--color-ink);
-  color: var(--color-cream);
+  background-color: var(--ink);
+  color: var(--cream);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 ::selection {
-  background-color: var(--color-gold);
-  color: var(--color-ink);
+  background-color: var(--gold);
+  color: var(--on-gold);
 }
 
 /* Hide scrollbar for horizontal day pickers while keeping scroll */
@@ -60,5 +103,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-slide-in {
     animation: none;
+  }
+
+  body {
+    transition: none;
   }
 }

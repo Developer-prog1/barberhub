@@ -6,13 +6,11 @@ import {
   WorkingHoursEditor,
   type DayHours,
 } from "@/components/dashboard/barber/WorkingHoursEditor";
-import { ServiceDurationsEditor } from "@/components/dashboard/barber/ServiceDurationsEditor";
 import {
   TimeBlockManager,
   type TimeBlockDto,
 } from "@/components/dashboard/barber/TimeBlockManager";
 import { PanelSkeleton } from "@/components/ui/PanelSkeleton";
-import { mapDurations } from "@/lib/data/mappers";
 
 const DEFAULT_START = 10 * 60;
 const DEFAULT_END = 20 * 60;
@@ -72,20 +70,6 @@ async function TimeBlocksPanel() {
   );
 }
 
-async function ServiceDurationsPanel() {
-  const { barberId } = await requireBarber();
-  const durations = await prisma.serviceDuration.findMany({ where: { barberId } });
-
-  return (
-    <Panel
-      title="Ծառայությունների տևողություն"
-      description="Ըստ սրա՝ ամրագրման ժամանակ ճիշտ քանակի ժամեր են փակվում:"
-    >
-      <ServiceDurationsEditor initial={mapDurations(durations)} />
-    </Panel>
-  );
-}
-
 export default function BarberSchedulePage() {
   return (
     <div className="flex flex-col gap-6">
@@ -94,9 +78,6 @@ export default function BarberSchedulePage() {
       </Suspense>
       <Suspense fallback={<PanelSkeleton />}>
         <TimeBlocksPanel />
-      </Suspense>
-      <Suspense fallback={<PanelSkeleton />}>
-        <ServiceDurationsPanel />
       </Suspense>
     </div>
   );

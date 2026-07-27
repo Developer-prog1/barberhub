@@ -16,11 +16,10 @@ interface BookingFormProps {
 
 interface FieldState {
   readonly firstName: string;
-  readonly lastName: string;
   readonly phone: string;
 }
 
-const EMPTY: FieldState = { firstName: "", lastName: "", phone: "" };
+const EMPTY: FieldState = { firstName: "", phone: "" };
 
 export function BookingForm({
   barberId,
@@ -44,7 +43,6 @@ export function BookingForm({
       startsAt,
       services,
       clientFirstName: fields.firstName,
-      clientLastName: fields.lastName,
       clientPhone: fields.phone,
     };
 
@@ -75,13 +73,6 @@ export function BookingForm({
         value={fields.firstName}
         onChange={(event) => setField("firstName", event.target.value)}
         autoComplete="given-name"
-      />
-      <TextField
-        id="lastName"
-        label="Ազգանուն"
-        value={fields.lastName}
-        onChange={(event) => setField("lastName", event.target.value)}
-        autoComplete="family-name"
       />
       <TextField
         id="phone"

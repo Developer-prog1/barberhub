@@ -6,6 +6,7 @@ import {
   readJson,
   requireBarber,
 } from "@/lib/auth/api";
+import { allServiceSlugsExist } from "@/lib/data/services";
 import { serviceDurationsSchema } from "@/lib/validation";
 
 export async function PATCH(request: Request): Promise<NextResponse> {
@@ -14,15 +15,31 @@ export async function PATCH(request: Request): Promise<NextResponse> {
     const parsed = serviceDurationsSchema.safeParse(await readJson(request));
     if (!parsed.success) throw new ApiError(422, "validation_failed");
 
-    await prisma.$transaction(
-      parsed.data.map((item) =>
+    const selected = parsed.data.map((item) => item.service);
+    if (!(await allServiceSlugsExist(selected))) {
+      throw new ApiError(422, "invalid_services");
+    }
+
+    await prisma.$transaction([
+      prisma.serviceDuration.deleteMany({
+        where: {
+          barberId,
+          ...(selected.length > 0 ? { service: { notIn: selected } } : {}),
+        },
+      }),
+      ...parsed.data.map((item) =>
         prisma.serviceDuration.upsert({
           where: { barberId_service: { barberId, service: item.service } },
-          update: { minutes: item.minutes },
-          create: { barberId, service: item.service, minutes: item.minutes },
+          update: { minutes: item.minutes, priceDram: item.priceDram },
+          create: {
+            barberId,
+            service: item.service,
+            minutes: item.minutes,
+            priceDram: item.priceDram,
+          },
         }),
       ),
-    );
+    ]);
 
     return NextResponse.json({ ok: true });
   } catch (error) {

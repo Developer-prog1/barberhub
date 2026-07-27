@@ -12,7 +12,7 @@ export function ShopGallery({ shops }: ShopGalleryProps) {
     <section className="py-16 sm:py-20">
       <Container className="flex flex-col gap-10">
         <SectionHeading
-          eyebrow="Մեր խանութները"
+          eyebrow="Մեր վարսավիրանոցները"
           title="Ընտրիր քո barber shop-ը"
           description="Քաղաքի լավագույն salon-ները՝ փորձառու վարպետներով և ժամանակակից սպասարկմամբ:"
         />

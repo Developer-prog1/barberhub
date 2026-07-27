@@ -26,7 +26,7 @@ export function Hero({ images }: HeroProps) {
   }, [images.length]);
 
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className="on-media relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10">
         {images.map((src, index) => (
           <Image
@@ -42,7 +42,7 @@ export function Hero({ images }: HeroProps) {
             )}
           />
         ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-scrim via-scrim/85 to-scrim/40" />
       </div>
 
       <Container className="flex min-h-[78vh] flex-col justify-center gap-6 py-20 sm:min-h-[80vh]">
@@ -53,12 +53,12 @@ export function Hero({ images }: HeroProps) {
           Քո ոճը՝ <span className="text-gold">վարպետի</span> ձեռքերում
         </h1>
         <p className="max-w-xl text-base leading-relaxed text-cream/80 sm:text-lg">
-          {SITE_TAGLINE}. Ընտրիր խանութը, վարպետին և ամրագրիր ազատ ժամը մի քանի
-          քայլով:
+          {SITE_TAGLINE}։ Ընտրիր BarberShop-ը, վարպետին և ամրագիր քո ժամը մի
+          քանի քայլով։
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button href="/products" size="lg">
-            Դեպի խանութներ
+            Դեպի վարսավիրանոցներ
           </Button>
           <Button href="/contact" size="lg" variant="outline">
             Կապ հաստատել

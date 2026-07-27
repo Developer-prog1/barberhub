@@ -9,19 +9,21 @@ import { cn } from "@/lib/cn";
 import type { Role } from "@prisma/client";
 
 interface Fields {
+  readonly firstName: string;
+  readonly lastName: string;
+  readonly phone: string;
   readonly email: string;
   readonly password: string;
   readonly shopName: string;
-  readonly firstName: string;
-  readonly lastName: string;
 }
 
 const EMPTY: Fields = {
+  firstName: "",
+  lastName: "",
+  phone: "",
   email: "",
   password: "",
   shopName: "",
-  firstName: "",
-  lastName: "",
 };
 
 export function RegisterForm() {
@@ -34,21 +36,18 @@ export function RegisterForm() {
   const set = (key: keyof Fields, value: string) =>
     setFields((prev) => ({ ...prev, [key]: value }));
 
-  const buildPayload = () =>
-    role === "owner"
-      ? {
-          role,
-          email: fields.email,
-          password: fields.password,
-          shopName: fields.shopName,
-        }
-      : {
-          role,
-          email: fields.email,
-          password: fields.password,
-          firstName: fields.firstName,
-          lastName: fields.lastName,
-        };
+  const buildPayload = () => {
+    const base = {
+      email: fields.email,
+      password: fields.password,
+      firstName: fields.firstName,
+      lastName: fields.lastName,
+      phone: fields.phone,
+    };
+    return role === "owner"
+      ? { role, ...base, shopName: fields.shopName }
+      : { role, ...base };
+  };
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -62,7 +61,11 @@ export function RegisterForm() {
     setLoading(false);
 
     if (res.status === 409) return setError("Այս email-ն արդեն գրանցված է:");
-    if (!res.ok) return setError("Ստուգեք դաշտերը (գաղտնաբառ՝ նվազ. 8 նիշ):");
+    if (!res.ok) {
+      return setError(
+        "Ստուգեք դաշտերը (հեռախոս՝ +374XXXXXXXX, գաղտնաբառ՝ նվազ. 8 նիշ):",
+      );
+    }
 
     router.push("/dashboard");
     router.refresh();
@@ -75,13 +78,38 @@ export function RegisterForm() {
     >
       <div className="grid grid-cols-2 gap-2 rounded-xl border border-line p-1">
         <RoleTab active={role === "owner"} onClick={() => setRole("owner")}>
-          Խանութի տեր
+          Վարսավիրանոցի տեր
         </RoleTab>
         <RoleTab active={role === "barber"} onClick={() => setRole("barber")}>
           Վարսավիր
         </RoleTab>
       </div>
 
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField
+          id="firstName"
+          label="Անուն"
+          value={fields.firstName}
+          onChange={(event) => set("firstName", event.target.value)}
+          autoComplete="given-name"
+        />
+        <TextField
+          id="lastName"
+          label="Ազգանուն"
+          value={fields.lastName}
+          onChange={(event) => set("lastName", event.target.value)}
+          autoComplete="family-name"
+        />
+      </div>
+      <TextField
+        id="phone"
+        label="Հեռախոսահամար"
+        value={fields.phone}
+        onChange={(event) => set("phone", event.target.value)}
+        placeholder="+37491234567"
+        inputMode="tel"
+        autoComplete="tel"
+      />
       <TextField
         id="email"
         label="Email"
@@ -102,26 +130,11 @@ export function RegisterForm() {
       {role === "owner" ? (
         <TextField
           id="shopName"
-          label="Խանութի անուն"
+          label="Վարսավիրանոցի անուն"
           value={fields.shopName}
           onChange={(event) => set("shopName", event.target.value)}
         />
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <TextField
-            id="firstName"
-            label="Անուն"
-            value={fields.firstName}
-            onChange={(event) => set("firstName", event.target.value)}
-          />
-          <TextField
-            id="lastName"
-            label="Ազգանուն"
-            value={fields.lastName}
-            onChange={(event) => set("lastName", event.target.value)}
-          />
-        </div>
-      )}
+      ) : null}
 
       {error ? <p className="text-sm text-red-400">{error}</p> : null}
 
@@ -151,7 +164,7 @@ function RoleTab({ active, onClick, children }: RoleTabProps) {
       onClick={onClick}
       className={cn(
         "rounded-lg py-2 text-sm transition-colors",
-        active ? "bg-gold text-ink" : "text-muted hover:text-cream",
+        active ? "bg-gold text-on-gold" : "text-muted hover:text-cream",
       )}
     >
       {children}

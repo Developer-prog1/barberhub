@@ -1,4 +1,6 @@
-import { SERVICE_LABELS } from "@/lib/constants";
+"use client";
+
+import { useServiceLabel } from "@/components/services/ServiceLabelsProvider";
 import type { ServiceType } from "@/lib/types";
 
 interface ServiceBadgeProps {
@@ -6,9 +8,10 @@ interface ServiceBadgeProps {
 }
 
 export function ServiceBadge({ service }: ServiceBadgeProps) {
+  const label = useServiceLabel(service);
   return (
     <span className="rounded-full border border-line bg-ink px-2.5 py-1 text-xs text-muted">
-      {SERVICE_LABELS[service]}
+      {label}
     </span>
   );
 }

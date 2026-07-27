@@ -13,7 +13,7 @@ export async function generateMetadata({
 }: ShopPageProps): Promise<Metadata> {
   const { shopId } = await params;
   const shop = await getShopWithBarbers(shopId);
-  if (!shop) return { title: "Խանութը չի գտնվել" };
+  if (!shop) return { title: "Վարսավիրանոցը չի գտնվել" };
   return { title: shop.name, description: shop.description };
 }
 
@@ -23,14 +23,19 @@ export default async function ShopPage({ params }: ShopPageProps) {
 
   if (!shop) notFound();
 
+  const headerServices =
+    shop.services.length > 0
+      ? shop.services
+      : [
+          ...new Set(
+            shop.barbers.flatMap((barber) => barber.offeredServices),
+          ),
+        ];
+
   return (
     <>
-      <ShopHeader shop={shop} />
-      <BarberList
-        barbers={shop.barbers}
-        shopName={shop.name}
-        services={shop.services}
-      />
+      <ShopHeader shop={{ ...shop, services: headerServices }} />
+      <BarberList barbers={shop.barbers} shopName={shop.name} />
     </>
   );
 }

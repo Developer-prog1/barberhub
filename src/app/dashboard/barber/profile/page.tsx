@@ -26,7 +26,7 @@ async function ProfilePanel() {
   });
 
   return (
-    <Panel title="Իմ էջը" description="Տվյալներ, որ երևում են խանութի էջում:">
+    <Panel title="Իմ էջը" description="Տվյալներ, որ երևում են վարսավիրանոցի էջում:">
       <BarberProfileForm
         profile={{
           firstName: barber.firstName,
@@ -58,7 +58,7 @@ async function ShopJoinPanel() {
   ]);
 
   return (
-    <Panel title="Խանութ" description="Ընտրիր որ barber shop-ում ես աշխատում:">
+    <Panel title="Վարսավիրանոց" description="Ընտրիր որ barber shop-ում ես աշխատում:">
       <ShopJoin
         memberships={memberships.map((membership) => ({
           id: membership.id,

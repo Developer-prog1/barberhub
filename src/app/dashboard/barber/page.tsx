@@ -5,6 +5,7 @@ import { BarberBookingsSection } from "@/components/dashboard/barber/BarberBooki
 import { sortBookings } from "@/lib/dashboard/bookings";
 import { PanelSkeleton } from "@/components/ui/PanelSkeleton";
 import type { ServiceType } from "@/lib/types";
+
 async function BookingsData() {
   const { barberId } = await requireBarber();
   const bookings = await prisma.booking.findMany({

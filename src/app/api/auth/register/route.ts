@@ -33,7 +33,14 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   const passwordHash = await hashPassword(data.password);
   const user = await prisma.user.create({
-    data: { email: data.email, passwordHash, role: data.role },
+    data: {
+      email: data.email,
+      passwordHash,
+      role: data.role,
+      firstName: data.firstName,
+      lastName: data.lastName,
+      phone: data.phone,
+    },
   });
 
   if (data.role === "owner") {
@@ -46,6 +53,7 @@ export async function POST(request: Request): Promise<NextResponse> {
         userId: user.id,
         firstName: data.firstName,
         lastName: data.lastName,
+        phone: data.phone,
         serviceDurations: { create: defaultServiceDurations() },
         workingHours: { create: defaultWorkingHours() },
       },

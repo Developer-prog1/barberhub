@@ -5,6 +5,7 @@ import { listShops } from "@/lib/data/queries";
 export async function GET(request: Request): Promise<NextResponse> {
   const { searchParams } = new URL(request.url);
   const shops = await listShops({
+    region: searchParams.get("region") ?? undefined,
     district: searchParams.get("district") ?? undefined,
     service: asServiceType(searchParams.get("service") ?? undefined),
     search: searchParams.get("search") ?? undefined,

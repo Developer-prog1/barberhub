@@ -92,7 +92,7 @@ export function ShopJoin({ memberships, shops }: ShopJoinProps) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         {items.length === 0 ? (
-          <p className="text-sm text-muted">Դեռ կապված չես խանութի հետ:</p>
+          <p className="text-sm text-muted">Դեռ կապված չես վարսավիրանոցի հետ:</p>
         ) : (
           items.map((membership) => (
             <div
@@ -139,13 +139,13 @@ export function ShopJoin({ memberships, shops }: ShopJoinProps) {
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
         <label className="flex flex-1 flex-col gap-1.5 text-sm">
-          <span className="font-medium text-cream">Միանալ խանութի</span>
+          <span className="font-medium text-cream">Միանալ վարսավիրանոցի</span>
           <select
             value={shopId}
             onChange={(e) => setShopId(e.target.value)}
             className="rounded-xl border border-line bg-ink-soft px-3 py-2 text-cream outline-none focus:border-gold"
           >
-            <option value="">Ընտրիր խանութ</option>
+            <option value="">Ընտրիր վարսավիրանոց</option>
             {available.map((shop) => (
               <option key={shop.id} value={shop.id}>
                 {shop.name}

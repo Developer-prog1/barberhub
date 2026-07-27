@@ -30,7 +30,7 @@ export default async function OwnerBarbersPage() {
   return (
     <Panel
       title="Վարսավիրներ"
-      description="Հրավիրիր, հաստատիր կամ հեռացրու քո խանութի վարսավիրներին:"
+      description="Հրավիրիր, հաստատիր կամ հեռացրու քո վարսավիրանոցի վարսավիրներին:"
     >
       <BarbersManager confirmed={confirmed} pending={pending} />
     </Panel>

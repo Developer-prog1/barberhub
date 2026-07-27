@@ -15,7 +15,7 @@ export function ShopCard({ shop }: ShopCardProps) {
       prefetch
       className="group flex flex-col overflow-hidden rounded-card border border-line bg-panel transition-colors hover:border-gold/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70"
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="on-media relative aspect-[4/3] overflow-hidden">
         <Image
           src={shop.imageUrl}
           alt={shop.name}
@@ -23,10 +23,10 @@ export function ShopCard({ shop }: ShopCardProps) {
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/90 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-scrim/90 to-transparent" />
         <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-          <span className="rounded-full bg-ink/70 px-2.5 py-1 text-xs text-cream">
-            {shop.district}
+          <span className="rounded-full bg-scrim/70 px-2.5 py-1 text-xs text-on-scrim">
+            {shop.locationLabel || shop.district}
           </span>
           <Rating value={shop.rating} />
         </div>

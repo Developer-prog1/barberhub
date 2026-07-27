@@ -5,7 +5,7 @@ export default function OwnerSettingsPage() {
   return (
     <Panel
       title="Վտանգավոր գոտի"
-      description="Խանութի ջնջումը հեռացնում է էջը, վարսավիրների կապերն ու ամրագրումները:"
+      description="Վարսավիրանոցի ջնջումը հեռացնում է էջը, հաշիվը և ամրագրումները. նույն email-ով կարող ես նորից գրանցվել:"
     >
       <DeleteShopButton />
     </Panel>

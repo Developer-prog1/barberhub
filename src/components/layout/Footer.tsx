@@ -18,7 +18,7 @@ export function Footer() {
         <nav className="flex flex-col gap-2 text-sm text-muted">
           <span className="mb-1 font-medium text-cream">Նավիգացիա</span>
           <Link href="/" prefetch className="hover:text-gold">Գլխավոր</Link>
-          <Link href="/products" prefetch className="hover:text-gold">Խանութներ</Link>
+          <Link href="/products" prefetch className="hover:text-gold">Վարսավիրանոցներ</Link>
           <Link href="/contact" prefetch className="hover:text-gold">Կապ</Link>
         </nav>
 

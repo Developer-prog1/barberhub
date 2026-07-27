@@ -6,7 +6,8 @@ type Durations = Readonly<Record<ServiceType, number>>;
 export const getTotalDuration = (
   services: readonly ServiceType[],
   durations: Durations,
-): number => services.reduce((sum, service) => sum + durations[service], 0);
+): number =>
+  services.reduce((sum, service) => sum + (durations[service] ?? 0), 0);
 
 /** Number of consecutive base slots a set of services occupies. */
 export const getRequiredSlotCount = (
@@ -21,6 +22,14 @@ export const formatDuration = (minutes: number): string => {
   const rest = minutes % 60;
   return rest === 0 ? `${hours} ժ` : `${hours} ժ ${rest} ր`;
 };
+
+export const formatPriceDram = (priceDram: number): string =>
+  `${priceDram.toLocaleString("hy-AM")} ֏`;
+
+export const getTotalPrice = (
+  services: readonly ServiceType[],
+  prices: Readonly<Record<ServiceType, number>>,
+): number => services.reduce((sum, service) => sum + (prices[service] ?? 0), 0);
 
 /**
  * Start slots that have enough consecutive free base slots for the duration.

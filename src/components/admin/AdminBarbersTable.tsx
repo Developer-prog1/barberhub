@@ -34,6 +34,11 @@ export function AdminBarbersTable({ barbers, onChanged }: AdminBarbersTableProps
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate font-medium text-cream">{fullName || "—"}</p>
+              <p className="truncate text-xs text-gold/90">
+                {barber.shopNames.length > 0
+                  ? barber.shopNames.join(" · ")
+                  : "Առանց սալոնի"}
+              </p>
               <p className="truncate text-xs text-muted">{barber.email}</p>
               <p className="truncate text-xs text-muted">{barber.phone || "—"}</p>
             </div>

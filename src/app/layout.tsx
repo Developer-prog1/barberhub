@@ -4,7 +4,11 @@ import "@/app/globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { RoutePrefetcher } from "@/components/navigation/RoutePrefetcher";
+import { ServiceLabelsProvider } from "@/components/services/ServiceLabelsProvider";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { THEME_INIT_SCRIPT } from "@/components/theme/theme-init-script";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/constants";
+import { getServiceLabelMap } from "@/lib/data/services";
 
 export const metadata: Metadata = {
   title: {
@@ -15,25 +19,37 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e0e10",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e10" },
+    { media: "(prefers-color-scheme: light)", color: "#f3efe6" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   readonly children: React.ReactNode;
 }) {
+  const serviceLabels = await getServiceLabelMap();
+
   return (
-    <html lang="hy">
+    <html lang="hy" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-screen flex-col">
-        <Suspense fallback={null}>
-          <RoutePrefetcher />
-        </Suspense>
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <ThemeProvider>
+          <ServiceLabelsProvider labels={serviceLabels}>
+            <Suspense fallback={null}>
+              <RoutePrefetcher />
+            </Suspense>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </ServiceLabelsProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

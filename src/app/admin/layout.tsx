@@ -5,8 +5,10 @@ import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import type { NavItem } from "@/components/dashboard/Sidebar";
 
 const ADMIN_NAV: readonly NavItem[] = [
-  { href: "/admin/shops", label: "Խանութներ" },
+  { href: "/admin/shops", label: "Վարսավիրանոցներ" },
   { href: "/admin/barbers", label: "Վարսավիրներ" },
+  { href: "/admin/regions", label: "Մարզեր" },
+  { href: "/admin/services", label: "Ծառայություններ" },
   { href: "/admin/messages", label: "Հաղորդագրություններ" },
   { href: "/admin/hero", label: "Hero" },
   { href: "/admin/account", label: "Հաշիվ" },

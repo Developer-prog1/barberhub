@@ -6,6 +6,8 @@ export function sessionDisplayName(user: SessionUser): string {
     const name = `${user.barber.firstName} ${user.barber.lastName}`.trim();
     if (name) return name;
   }
+  const accountName = `${user.firstName} ${user.lastName}`.trim();
+  if (accountName) return accountName;
   if (user.shop?.name) return user.shop.name;
   return user.email;
 }

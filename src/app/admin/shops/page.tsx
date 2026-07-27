@@ -8,7 +8,7 @@ export default async function AdminShopsPage() {
   const shops = await listAdminShops();
 
   return (
-    <Panel title="Խանութներ" description="Կառավարիր barber shop-երը՝ կարգավիճակ և ջնջում:">
+    <Panel title="Վարսավիրանոցներ" description="Կառավարիր barber shop-երը՝ կարգավիճակ և ջնջում:">
       <AdminShopsTable shops={shops} />
     </Panel>
   );

@@ -4,7 +4,9 @@ import type { NavItem } from "@/components/dashboard/Sidebar";
 
 const BARBER_NAV: readonly NavItem[] = [
   { href: "/dashboard/barber", label: "Ամրագրումներ" },
+  { href: "/dashboard/barber/analytics", label: "Անալիտիկա" },
   { href: "/dashboard/barber/schedule", label: "Գրաֆիկ" },
+  { href: "/dashboard/barber/services", label: "Ծառայությունների տևողություն" },
   { href: "/dashboard/barber/profile", label: "Իմ էջը" },
   { href: "/dashboard/barber/account", label: "Հաշիվ" },
 ];

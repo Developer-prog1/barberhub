@@ -5,31 +5,26 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { ImageUploader } from "@/components/dashboard/ImageUploader";
-import { ServiceChips } from "@/components/dashboard/ServiceChips";
-import type { ServiceType } from "@/lib/types";
+import { RegionCascadingFields } from "@/components/ui/RegionCascadingFields";
+import type { RegionRow } from "@/lib/types";
 
 export interface ShopDto {
   readonly name: string;
   readonly description: string;
   readonly district: string;
   readonly address: string;
-  readonly lat: number | null;
-  readonly lng: number | null;
-  readonly services: ServiceType[];
   readonly imageId: string | null;
   readonly coverImageId: string | null;
   readonly imageSrc: string | null;
   readonly coverSrc: string | null;
 }
 
-const toNumberOrNull = (value: string): number | null => {
-  const trimmed = value.trim();
-  if (!trimmed) return null;
-  const parsed = Number(trimmed);
-  return Number.isFinite(parsed) ? parsed : null;
-};
+interface ShopProfileFormProps {
+  readonly shop: ShopDto;
+  readonly regions: readonly RegionRow[];
+}
 
-export function ShopProfileForm({ shop }: { readonly shop: ShopDto }) {
+export function ShopProfileForm({ shop, regions }: ShopProfileFormProps) {
   const router = useRouter();
   const [form, setForm] = useState(shop);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">(
@@ -38,14 +33,6 @@ export function ShopProfileForm({ shop }: { readonly shop: ShopDto }) {
 
   const set = <K extends keyof ShopDto>(key: K, value: ShopDto[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }));
-
-  const toggleService = (service: ServiceType) =>
-    set(
-      "services",
-      form.services.includes(service)
-        ? form.services.filter((item) => item !== service)
-        : [...form.services, service],
-    );
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -58,9 +45,6 @@ export function ShopProfileForm({ shop }: { readonly shop: ShopDto }) {
         description: form.description,
         district: form.district,
         address: form.address,
-        lat: form.lat,
-        lng: form.lng,
-        services: form.services,
         imageId: form.imageId,
         coverImageId: form.coverImageId,
       }),
@@ -103,36 +87,20 @@ export function ShopProfileForm({ shop }: { readonly shop: ShopDto }) {
       </label>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <TextField
-          id="district"
-          label="Թաղամաս"
+        <RegionCascadingFields
+          regions={regions}
           value={form.district}
-          onChange={(e) => set("district", e.target.value)}
-        />
-        <TextField
-          id="address"
-          label="Հասցե"
-          value={form.address}
-          onChange={(e) => set("address", e.target.value)}
-        />
-        <TextField
-          id="lat"
-          label="Լայնություն (lat)"
-          value={form.lat?.toString() ?? ""}
-          onChange={(e) => set("lat", toNumberOrNull(e.target.value))}
-        />
-        <TextField
-          id="lng"
-          label="Երկայնություն (lng)"
-          value={form.lng?.toString() ?? ""}
-          onChange={(e) => set("lng", toNumberOrNull(e.target.value))}
+          onChange={(district) => set("district", district)}
+          required
+          idPrefix="shop"
         />
       </div>
-
-      <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium text-cream">Ծառայություններ</span>
-        <ServiceChips selected={form.services} onToggle={toggleService} />
-      </div>
+      <TextField
+        id="address"
+        label="Հասցե"
+        value={form.address}
+        onChange={(e) => set("address", e.target.value)}
+      />
 
       <div className="flex items-center gap-3">
         <Button type="submit" disabled={status === "saving"}>

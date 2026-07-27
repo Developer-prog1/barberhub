@@ -4,8 +4,12 @@ import type {
   Certificate as PCert,
   ServiceDuration as PDuration,
 } from "@prisma/client";
-import { SERVICE_DURATION_MINUTES } from "@/lib/constants";
+import {
+  SERVICE_DURATION_MINUTES,
+  SERVICE_PRICE_DRAM,
+} from "@/lib/constants";
 import { resolveImageSrc } from "@/lib/images";
+import { formatLocationLabel } from "@/lib/region-tree";
 import type {
   Barber,
   BarberShop,
@@ -13,10 +17,14 @@ import type {
   ServiceType,
 } from "@/lib/types";
 
-export const mapShop = (shop: PShop): BarberShop => ({
+export const mapShop = (
+  shop: PShop,
+  parentByChild: ReadonlyMap<string, string> = new Map(),
+): BarberShop => ({
   id: shop.id,
   name: shop.name,
   district: shop.district,
+  locationLabel: formatLocationLabel(shop.district, parentByChild),
   address: shop.address,
   description: shop.description,
   imageUrl: resolveImageSrc(shop.imageId, shop.imageUrl),
@@ -28,9 +36,19 @@ export const mapShop = (shop: PShop): BarberShop => ({
 export const mapDurations = (
   durations: readonly PDuration[],
 ): Record<ServiceType, number> => {
-  const result = { ...SERVICE_DURATION_MINUTES };
+  const result: Record<string, number> = { ...SERVICE_DURATION_MINUTES };
   for (const item of durations) {
-    result[item.service as ServiceType] = item.minutes;
+    result[item.service] = item.minutes;
+  }
+  return result;
+};
+
+export const mapPrices = (
+  durations: readonly PDuration[],
+): Record<ServiceType, number> => {
+  const result: Record<string, number> = { ...SERVICE_PRICE_DRAM };
+  for (const item of durations) {
+    result[item.service] = item.priceDram;
   }
   return result;
 };
@@ -59,6 +77,8 @@ export const mapBarber = (
   yearsExperience: barber.yearsExperience,
   specialty: barber.specialty,
   photoUrl: resolveImageSrc(barber.photoId, barber.photoUrl),
+  offeredServices: barber.serviceDurations.map((item) => item.service),
   serviceDurations: mapDurations(barber.serviceDurations),
+  servicePrices: mapPrices(barber.serviceDurations),
   certificates: barber.certificates.map(mapCertificate),
 });

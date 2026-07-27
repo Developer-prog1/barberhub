@@ -26,12 +26,12 @@ export function CreateShopForm() {
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <TextField
         id="name"
-        label="Խանութի անվանում"
+        label="Վարսավիրանոցի անվանում"
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
       <Button type="submit" disabled={loading}>
-        {loading ? "Ստեղծում..." : "Ստեղծել խանութ"}
+        {loading ? "Ստեղծում..." : "Ստեղծել վարսավիրանոց"}
       </Button>
     </form>
   );
