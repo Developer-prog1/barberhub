@@ -5,15 +5,14 @@ import { BarberCard } from "@/components/shop/BarberCard";
 import { BookingModal } from "@/components/booking/BookingModal";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { Barber, ServiceType } from "@/lib/types";
+import type { Barber } from "@/lib/types";
 
 interface BarberListProps {
   readonly barbers: readonly Barber[];
   readonly shopName: string;
-  readonly services: readonly ServiceType[];
 }
 
-export function BarberList({ barbers, shopName, services }: BarberListProps) {
+export function BarberList({ barbers, shopName }: BarberListProps) {
   const [selected, setSelected] = useState<Barber | null>(null);
 
   return (
@@ -35,7 +34,7 @@ export function BarberList({ barbers, shopName, services }: BarberListProps) {
         <BookingModal
           barber={selected}
           shopName={shopName}
-          services={services}
+          services={selected.offeredServices}
           onClose={() => setSelected(null)}
         />
       ) : null}

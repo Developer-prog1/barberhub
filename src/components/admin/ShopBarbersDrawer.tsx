@@ -51,7 +51,7 @@ export function ShopBarbersDrawer({
         type="button"
         aria-label="Փակել"
         onClick={onClose}
-        className="absolute inset-0 bg-ink/80 backdrop-blur-sm"
+        className="absolute inset-0 bg-scrim/80 backdrop-blur-sm"
       />
 
       <div

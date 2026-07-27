@@ -1,16 +1,13 @@
-import { PrismaClient, type ServiceType } from "@prisma/client";
+import { PrismaClient } from "@prisma/client";
 import { hash } from "@node-rs/argon2";
+import {
+  DEFAULT_REGION_TREE,
+  DEFAULT_SERVICE_CATALOG,
+} from "../src/lib/constants";
 
 const prisma = new PrismaClient();
 
 const DEFAULT_PASSWORD = "Password123!";
-const DEFAULT_DURATIONS: Record<ServiceType, number> = {
-  haircut: 60,
-  beard: 30,
-  shave: 30,
-  kids: 60,
-  styling: 90,
-};
 
 const img = (id: string, w = 800, h = 600) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
@@ -38,7 +35,7 @@ interface SeedShop {
   readonly description: string;
   readonly image: string;
   readonly cover: string;
-  readonly services: ServiceType[];
+  readonly services: string[];
   readonly rating: number;
   readonly barbers: SeedBarber[];
 }
@@ -148,8 +145,39 @@ async function clearDatabase(): Promise<void> {
   await prisma.barberShop.deleteMany();
   await prisma.contactMessage.deleteMany();
   await prisma.heroSlide.deleteMany();
+  await prisma.region.deleteMany();
+  await prisma.serviceCatalog.deleteMany();
   await prisma.user.deleteMany();
   await prisma.image.deleteMany();
+}
+
+async function seedRegions(): Promise<void> {
+  for (const [sortOrder, node] of DEFAULT_REGION_TREE.entries()) {
+    const marz = await prisma.region.create({
+      data: { name: node.name, sortOrder, parentId: null },
+    });
+    const children = node.children ?? [];
+    if (children.length === 0) continue;
+    await prisma.region.createMany({
+      data: children.map((name, childOrder) => ({
+        name,
+        parentId: marz.id,
+        sortOrder: childOrder,
+      })),
+    });
+  }
+}
+
+async function seedServices(): Promise<void> {
+  await prisma.serviceCatalog.createMany({
+    data: DEFAULT_SERVICE_CATALOG.map((item, sortOrder) => ({
+      slug: item.slug,
+      name: item.name,
+      sortOrder,
+      defaultMinutes: item.defaultMinutes,
+      defaultPriceDram: item.defaultPriceDram,
+    })),
+  });
 }
 
 const HERO_SEED_URLS = [
@@ -189,9 +217,11 @@ async function createBarber(
         create: { shopId, status: "confirmed", initiatedBy: "owner" },
       },
       serviceDurations: {
-        create: (Object.keys(DEFAULT_DURATIONS) as ServiceType[]).map(
-          (service) => ({ service, minutes: DEFAULT_DURATIONS[service] }),
-        ),
+        create: DEFAULT_SERVICE_CATALOG.map((item) => ({
+          service: item.slug,
+          minutes: item.defaultMinutes,
+          priceDram: item.defaultPriceDram,
+        })),
       },
       workingHours: {
         create: [1, 2, 3, 4, 5, 6].map((dayOfWeek) => ({
@@ -227,6 +257,8 @@ async function main(): Promise<void> {
   await prisma.user.create({
     data: { email: "admin@test.am", passwordHash, role: "admin" },
   });
+  await seedRegions();
+  await seedServices();
   await seedHeroSlides();
 
   for (const [index, shop] of SHOPS.entries()) {

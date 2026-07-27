@@ -2,9 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Panel } from "@/components/dashboard/Panel";
-import {
-  BookingsList,
-} from "@/components/dashboard/barber/BookingsList";
+import { BookingsList } from "@/components/dashboard/barber/BookingsList";
 import { SelfBookingForm } from "@/components/dashboard/barber/SelfBookingForm";
 import { sortBookings, type BookingDto } from "@/lib/dashboard/bookings";
 
@@ -29,7 +27,7 @@ export function BarberBookingsSection({
     <>
       <Panel
         title="Ամրագրումներ"
-        description="Ընդունիր կամ մերժիր հաճախորդների հայտերը:"
+        description="Հաճախորդների ամրագրումները:"
       >
         <BookingsList bookings={bookings} onBookingsChange={setBookings} />
       </Panel>

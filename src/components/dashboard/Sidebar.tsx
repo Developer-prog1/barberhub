@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 export interface NavItem {
   readonly href: string;
   readonly label: string;
+  readonly badge?: number;
 }
 
 interface SidebarProps {
@@ -29,17 +30,24 @@ export function Sidebar({ title, subtitle, items }: SidebarProps) {
       <nav className="no-scrollbar flex gap-2 overflow-x-auto lg:flex-col">
         {items.map((item) => {
           const active = pathname === item.href;
+          const badge = item.badge ?? 0;
           return (
             <NavLink
               key={item.href}
               href={item.href}
               label={item.label}
+              badge={badge > 0 ? badge : undefined}
               className={cn(
-                "relative whitespace-nowrap rounded-lg px-3 py-2 text-sm transition-colors",
+                "relative flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm transition-colors",
                 active
-                  ? "bg-gold text-ink"
+                  ? "bg-gold text-on-gold"
                   : "border border-line text-muted hover:text-cream lg:border-transparent",
               )}
+              badgeClassName={
+                active
+                  ? "bg-red-600 text-white"
+                  : "bg-red-500 text-white"
+              }
             />
           );
         })}

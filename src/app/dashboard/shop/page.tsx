@@ -7,15 +7,15 @@ import {
   type ShopDto,
 } from "@/components/dashboard/owner/ShopProfileForm";
 import { resolveImageSrc } from "@/lib/images";
-import type { ServiceType } from "@/lib/types";
+import { listRegions } from "@/lib/data/regions";
 
 export default async function OwnerShopPage() {
   const user = await getCurrentUser();
   if (!user?.shop) {
     return (
       <Panel
-        title="Ստեղծիր քո խանութը"
-        description="Դեռ խանութ չունես: Ստեղծիր մեկը՝ սկսելու համար:"
+        title="Ստեղծիր քո վարսավիրանոցը"
+        description="Դեռ վարսավիրանոց չունես: Ստեղծիր մեկը՝ սկսելու համար:"
       >
         <CreateShopForm />
       </Panel>
@@ -24,14 +24,12 @@ export default async function OwnerShopPage() {
 
   await requireOwnerShop();
   const shop = user.shop;
+  const regions = await listRegions();
   const dto: ShopDto = {
     name: shop.name,
     description: shop.description,
     district: shop.district,
     address: shop.address,
-    lat: shop.lat,
-    lng: shop.lng,
-    services: shop.services as ServiceType[],
     imageId: shop.imageId,
     coverImageId: shop.coverImageId,
     imageSrc: shop.imageId ? resolveImageSrc(shop.imageId, shop.imageUrl) : null,
@@ -42,10 +40,10 @@ export default async function OwnerShopPage() {
 
   return (
     <Panel
-      title="Իմ խանութը"
+      title="Վարսավիրանոցը"
       description="Թարմացրու տվյալները և նկարները՝ դրանք երևում են /products-ում:"
     >
-      <ShopProfileForm shop={dto} />
+      <ShopProfileForm shop={dto} regions={regions} />
     </Panel>
   );
 }

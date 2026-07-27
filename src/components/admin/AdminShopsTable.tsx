@@ -16,7 +16,7 @@ export function AdminShopsTable({ shops }: AdminShopsTableProps) {
   const [active, setActive] = useState<AdminShopRow | null>(null);
 
   if (shops.length === 0) {
-    return <p className="text-sm text-muted">Խանութներ դեռ չկան:</p>;
+    return <p className="text-sm text-muted">Վարսավիրանոցներ դեռ չկան:</p>;
   }
 
   return (
@@ -48,6 +48,7 @@ export function AdminShopsTable({ shops }: AdminShopsTableProps) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium text-cream">{shop.name}</p>
+                  <p className="truncate text-xs text-muted">{shop.email}</p>
                   <p className="truncate text-xs text-muted">{location || "—"}</p>
                   <p className="text-xs text-muted">
                     {formatDateTimeFull(shop.createdAt)}

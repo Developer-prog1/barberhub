@@ -1,22 +1,37 @@
 import { z } from "zod";
-import { MIN_NAME_LENGTH, PHONE_PATTERN } from "@/lib/constants";
+import {
+  MAX_REGION_NAME_LENGTH,
+  MAX_SERVICE_NAME_LENGTH,
+  MAX_SERVICE_SLUG_LENGTH,
+  MIN_NAME_LENGTH,
+  MIN_REGION_NAME_LENGTH,
+  MIN_SERVICE_NAME_LENGTH,
+  PHONE_PATTERN,
+} from "@/lib/constants";
 
 const name = z.string().trim().min(MIN_NAME_LENGTH, "Նվազագույնը 2 նիշ");
-
-export const serviceEnum = z.enum([
-  "haircut",
-  "beard",
-  "shave",
-  "kids",
-  "styling",
-]);
+const regionName = z
+  .string()
+  .trim()
+  .min(MIN_REGION_NAME_LENGTH, "Նվազագույնը 2 նիշ")
+  .max(MAX_REGION_NAME_LENGTH);
+const serviceName = z
+  .string()
+  .trim()
+  .min(MIN_SERVICE_NAME_LENGTH, "Նվազագույնը 2 նիշ")
+  .max(MAX_SERVICE_NAME_LENGTH);
+const serviceSlug = z
+  .string()
+  .trim()
+  .min(1)
+  .max(MAX_SERVICE_SLUG_LENGTH)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "invalid_slug");
 
 export const bookingSchema = z.object({
   barberId: z.string().min(1),
   startsAt: z.string().datetime(),
-  services: z.array(serviceEnum).min(1, "Ընտրիր գոնե մեկ ծառայություն"),
+  services: z.array(serviceSlug).min(1, "Ընտրիր գոնե մեկ ծառայություն"),
   clientFirstName: name,
-  clientLastName: name,
   clientPhone: z
     .string()
     .trim()
@@ -39,19 +54,28 @@ const password = z.string().min(8, "Նվազագույնը 8 նիշ");
 export const loginSchema = z.object({ email, password });
 export type LoginInput = z.infer<typeof loginSchema>;
 
+const phone = z
+  .string()
+  .trim()
+  .regex(PHONE_PATTERN, "Ֆորմատ՝ +374XXXXXXXX");
+
+const registerBase = {
+  email,
+  password,
+  firstName: name,
+  lastName: name,
+  phone,
+} as const;
+
 export const registerSchema = z.discriminatedUnion("role", [
   z.object({
     role: z.literal("owner"),
-    email,
-    password,
-    shopName: z.string().trim().min(MIN_NAME_LENGTH, "Խանութի անունը պարտադիր է"),
+    ...registerBase,
+    shopName: z.string().trim().min(MIN_NAME_LENGTH, "Վարսավիրանոցի անունը պարտադիր է"),
   }),
   z.object({
     role: z.literal("barber"),
-    email,
-    password,
-    firstName: name,
-    lastName: name,
+    ...registerBase,
   }),
 ]);
 export type RegisterInput = z.infer<typeof registerSchema>;
@@ -72,14 +96,31 @@ export const heroSlideSchema = z.object({
   message: "image_required",
 });
 
+export const regionCreateSchema = z.object({
+  name: regionName,
+  parentId: z.string().min(1).nullable().optional(),
+});
+
+export const regionUpdateSchema = z.object({
+  name: regionName,
+});
+
+export const serviceCreateSchema = z.object({
+  name: serviceName,
+});
+
+export const serviceUpdateSchema = z.object({
+  name: serviceName,
+});
+
 export const shopUpdateSchema = z.object({
   name: z.string().trim().min(MIN_NAME_LENGTH).optional(),
   description: z.string().trim().max(600).optional(),
-  district: z.string().trim().max(100).optional(),
+  district: z.string().trim().max(MAX_REGION_NAME_LENGTH).optional(),
   address: z.string().trim().max(200).optional(),
   lat: z.number().min(-90).max(90).nullable().optional(),
   lng: z.number().min(-180).max(180).nullable().optional(),
-  services: z.array(serviceEnum).optional(),
+  services: z.array(serviceSlug).optional(),
   imageId: z.string().nullable().optional(),
   coverImageId: z.string().nullable().optional(),
 });
@@ -107,8 +148,9 @@ export const workingHoursSchema = z.array(
 
 export const serviceDurationsSchema = z.array(
   z.object({
-    service: serviceEnum,
+    service: serviceSlug,
     minutes: z.number().int().min(15).max(360),
+    priceDram: z.number().int().min(0).max(1_000_000),
   }),
 );
 

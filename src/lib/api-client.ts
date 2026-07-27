@@ -15,7 +15,6 @@ export interface SubmitBookingInput {
   readonly startsAt: string;
   readonly services: readonly ServiceType[];
   readonly clientFirstName: string;
-  readonly clientLastName: string;
   readonly clientPhone: string;
 }
 

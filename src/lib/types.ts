@@ -1,10 +1,21 @@
-export type ServiceType = "haircut" | "beard" | "shave" | "kids" | "styling";
+/** Service catalog slug (stable key stored on shops / bookings). */
+export type ServiceType = string;
+
+export interface ServiceCatalogRow {
+  readonly id: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly sortOrder: number;
+  readonly defaultMinutes: number;
+  readonly defaultPriceDram: number;
+}
 
 export type EntityStatus = "draft" | "active";
 
 export interface AdminShopRow {
   readonly id: string;
   readonly name: string;
+  readonly email: string;
   readonly imageUrl: string;
   readonly district: string;
   readonly address: string;
@@ -26,6 +37,21 @@ export interface HeroSlideRow {
   readonly sortOrder: number;
 }
 
+export interface RegionChildRow {
+  readonly id: string;
+  readonly name: string;
+  readonly sortOrder: number;
+  readonly parentId: string;
+}
+
+export interface RegionRow {
+  readonly id: string;
+  readonly name: string;
+  readonly sortOrder: number;
+  readonly parentId: string | null;
+  readonly children: readonly RegionChildRow[];
+}
+
 export interface AdminBarberRow {
   readonly id: string;
   readonly firstName: string;
@@ -33,6 +59,7 @@ export interface AdminBarberRow {
   readonly phone: string;
   readonly email: string;
   readonly photoUrl: string;
+  readonly shopNames: readonly string[];
   readonly status: EntityStatus;
   readonly createdAt: string;
 }
@@ -40,7 +67,10 @@ export interface AdminBarberRow {
 export interface BarberShop {
   readonly id: string;
   readonly name: string;
+  /** Stored leaf location name (district or marz without children). */
   readonly district: string;
+  /** Display label, e.g. "Երևան · Կենտրոն". */
+  readonly locationLabel: string;
   readonly address: string;
   readonly description: string;
   readonly imageUrl: string;
@@ -65,7 +95,9 @@ export interface Barber {
   readonly yearsExperience: number;
   readonly specialty: string;
   readonly photoUrl: string;
+  readonly offeredServices: readonly ServiceType[];
   readonly serviceDurations: Readonly<Record<ServiceType, number>>;
+  readonly servicePrices: Readonly<Record<ServiceType, number>>;
   readonly certificates?: readonly Certificate[];
 }
 
@@ -86,7 +118,6 @@ export interface Booking {
   readonly services: readonly ServiceType[];
   readonly durationMinutes: number;
   readonly clientFirstName: string;
-  readonly clientLastName: string;
   readonly clientPhone: string;
   readonly createdAt: string;
 }
@@ -96,6 +127,9 @@ export interface BarberShopWithBarbers extends BarberShop {
 }
 
 export interface ShopFilters {
+  /** Marz (parent) name — matches shops in that marz or any of its districts. */
+  readonly region?: string;
+  /** Leaf district/city name. */
   readonly district?: string;
   readonly service?: ServiceType;
   readonly search?: string;

@@ -11,9 +11,11 @@ import { fetchSlots } from "@/lib/api-client";
 import { formatDateTime, getUpcomingDays } from "@/lib/datetime";
 import {
   formatDuration,
+  formatPriceDram,
   getRequiredSlotCount,
   getStartableSlots,
   getTotalDuration,
+  getTotalPrice,
 } from "@/lib/services";
 import type { Barber, ServiceType, TimeSlot } from "@/lib/types";
 
@@ -95,7 +97,7 @@ export function BookingModal({
         type="button"
         aria-label="Փակել"
         onClick={onClose}
-        className="absolute inset-0 bg-ink/80 backdrop-blur-sm"
+        className="absolute inset-0 bg-scrim/80 backdrop-blur-sm"
       />
 
       <div
@@ -112,13 +114,16 @@ export function BookingModal({
           ) : (
             <>
               <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <h3 className="text-sm font-medium text-muted">Ընտրիր ծառայությունը</h3>
                   {chosen.length > 0 ? (
                     <span className="text-xs text-gold">
-                      Տևողություն՝{" "}
                       {formatDuration(
                         getTotalDuration(chosen, barber.serviceDurations),
+                      )}{" "}
+                      ·{" "}
+                      {formatPriceDram(
+                        getTotalPrice(chosen, barber.servicePrices),
                       )}
                     </span>
                   ) : null}
@@ -127,6 +132,7 @@ export function BookingModal({
                   services={services}
                   selected={chosen}
                   durations={barber.serviceDurations}
+                  prices={barber.servicePrices}
                   onToggle={toggleService}
                 />
               </div>

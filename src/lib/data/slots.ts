@@ -31,6 +31,7 @@ export const buildDaySlots = (
   endMinute: number,
   bookingIntervals: readonly BookingInterval[],
   blockIntervals: readonly BookingInterval[] = [],
+  nowMs: number = Date.now(),
 ): readonly TimeSlot[] => {
   const dayStart = parseDayStart(date);
   const slots: TimeSlot[] = [];
@@ -45,11 +46,14 @@ export const buildDaySlots = (
     const iso = start.toISOString();
     const startMs = start.getTime();
     const endMs = startMs + SLOT_DURATION_MINUTES * MS_PER_MINUTE;
-    const status = overlaps(startMs, endMs, bookingIntervals)
-      ? "booked"
-      : overlaps(startMs, endMs, blockIntervals)
+    const status =
+      startMs <= nowMs
         ? "blocked"
-        : "available";
+        : overlaps(startMs, endMs, bookingIntervals)
+          ? "booked"
+          : overlaps(startMs, endMs, blockIntervals)
+            ? "blocked"
+            : "available";
     slots.push({ id: buildSlotId(barberId, iso), barberId, startsAt: iso, status });
   }
 

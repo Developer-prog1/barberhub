@@ -35,7 +35,7 @@ export function SlotGrid({ slots, selectedSlotId, loading, onSelect }: SlotGridP
             className={cn(
               "rounded-lg border py-2 text-sm transition-colors",
               active
-                ? "border-gold bg-gold text-ink"
+                ? "border-gold bg-gold text-on-gold"
                 : "border-line text-cream hover:border-gold/60",
             )}
           >

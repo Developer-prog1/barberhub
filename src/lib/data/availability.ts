@@ -153,6 +153,8 @@ export async function isRangeFree(
   const startMs = start.getTime();
   const endMs = startMs + durationMinutes * MS_PER_MINUTE;
 
+  if (startMs <= Date.now()) return false;
+
   if (requireWorkingHours && !(await isWithinWorkingHours(barberId, start, durationMinutes))) {
     return false;
   }
@@ -172,6 +174,8 @@ export async function getRangeConflictReason(
   const start = new Date(startsAtIso);
   const startMs = start.getTime();
   const endMs = startMs + durationMinutes * MS_PER_MINUTE;
+
+  if (startMs <= Date.now()) return "slot_taken";
 
   if (requireWorkingHours && !(await isWithinWorkingHours(barberId, start, durationMinutes))) {
     return "outside_hours";

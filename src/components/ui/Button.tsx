@@ -9,7 +9,7 @@ const BASE =
   "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 disabled:cursor-not-allowed disabled:opacity-50";
 
 const VARIANTS: Readonly<Record<Variant, string>> = {
-  primary: "bg-gold text-ink hover:bg-gold-soft",
+  primary: "bg-gold text-on-gold hover:bg-gold-soft",
   outline: "border border-gold/60 text-gold hover:bg-gold/10",
   ghost: "text-cream hover:bg-panel",
 };

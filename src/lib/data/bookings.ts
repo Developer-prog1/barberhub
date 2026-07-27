@@ -9,7 +9,6 @@ export interface CreateBookingInput {
   readonly startsAt: string;
   readonly services: readonly ServiceType[];
   readonly clientFirstName: string;
-  readonly clientLastName: string;
   readonly clientPhone: string;
   readonly createdByBarber?: boolean;
 }
@@ -17,6 +16,8 @@ export interface CreateBookingInput {
 export type BookingResult =
   | { readonly ok: true; readonly booking: Booking }
   | { readonly ok: false; readonly reason: "not_found" | "slot_taken" };
+
+const FALLBACK_DURATION_MINUTES = 30;
 
 const totalDuration = async (
   barberId: string,
@@ -27,7 +28,11 @@ const totalDuration = async (
   });
   const map = new Map(rows.map((row) => [row.service, row.minutes]));
   return services.reduce(
-    (sum, service) => sum + (map.get(service) ?? SERVICE_DURATION_MINUTES[service]),
+    (sum, service) =>
+      sum +
+      (map.get(service) ??
+        SERVICE_DURATION_MINUTES[service] ??
+        FALLBACK_DURATION_MINUTES),
     0,
   );
 };
@@ -46,12 +51,12 @@ export async function createBooking(
   const booking = await prisma.booking.create({
     data: {
       barberId: input.barberId,
-      services: input.services as ServiceType[],
+      services: [...input.services],
       startsAt: new Date(input.startsAt),
       durationMinutes,
-      clientName: `${input.clientFirstName} ${input.clientLastName}`.trim(),
+      clientName: input.clientFirstName.trim(),
       clientPhone: input.clientPhone,
-      status: input.createdByBarber ? "accepted" : "pending",
+      status: "pending",
       createdByBarber: Boolean(input.createdByBarber),
     },
   });

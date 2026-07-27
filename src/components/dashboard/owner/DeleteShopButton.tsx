@@ -14,7 +14,7 @@ export function DeleteShopButton() {
     const res = await fetch("/api/dashboard/shop", { method: "DELETE" });
     setLoading(false);
     if (res.ok) {
-      router.push("/dashboard/shop");
+      router.push("/register");
       router.refresh();
     }
   };
@@ -22,14 +22,16 @@ export function DeleteShopButton() {
   if (!confirming) {
     return (
       <Button variant="ghost" onClick={() => setConfirming(true)}>
-        Ջնջել խանութը
+        Ջնջել վարսավիրանոցը
       </Button>
     );
   }
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="text-sm text-red-400">Վստա՞հ ես: Անվերադարձ է:</span>
+      <span className="text-sm text-red-400">
+        Հաշիվն ու էջը կջնջվեն անվերադարձ. email-ով կարող ես նորից գրանցվել:
+      </span>
       <button
         type="button"
         onClick={handleDelete}

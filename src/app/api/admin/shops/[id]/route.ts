@@ -39,7 +39,14 @@ export async function DELETE(
   try {
     await requireAdmin();
     const { id } = await context.params;
-    await prisma.barberShop.delete({ where: { id } });
+    const shop = await prisma.barberShop.findUnique({
+      where: { id },
+      select: { ownerId: true },
+    });
+    if (!shop) throw new ApiError(404, "not_found");
+
+    // Delete owner User so the email can be registered again (shop cascades).
+    await prisma.user.delete({ where: { id: shop.ownerId } });
     return NextResponse.json({ ok: true });
   } catch (error) {
     return errorResponse(error);

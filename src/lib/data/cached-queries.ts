@@ -1,23 +1,16 @@
 import { unstable_cache } from "next/cache";
-import { listShops, getDistricts } from "@/lib/data/queries";
+import { listShops } from "@/lib/data/queries";
 import { asServiceType } from "@/lib/shop-filters";
 import { listHeroImages } from "@/lib/data/site";
 import type { ShopFilters } from "@/lib/types";
 
 const SHOPS_REVALIDATE_SECONDS = 60;
-const DISTRICTS_REVALIDATE_SECONDS = 300;
 const HERO_REVALIDATE_SECONDS = 120;
 
 export const getCachedHeroImages = unstable_cache(
   listHeroImages,
   ["hero-images"],
   { revalidate: HERO_REVALIDATE_SECONDS, tags: ["hero"] },
-);
-
-export const getCachedDistricts = unstable_cache(
-  getDistricts,
-  ["districts"],
-  { revalidate: DISTRICTS_REVALIDATE_SECONDS, tags: ["shops"] },
 );
 
 export const getCachedShopsAll = unstable_cache(
@@ -27,11 +20,13 @@ export const getCachedShopsAll = unstable_cache(
 );
 
 async function fetchFilteredShops(
+  region: string,
   district: string,
   service: string,
   search: string,
 ) {
   const filters: ShopFilters = {
+    region: region || undefined,
     district: district || undefined,
     service: asServiceType(service || undefined),
     search: search || undefined,

@@ -1,34 +1,38 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductsView } from "@/components/products/ProductsView";
 import { ProductsContentSkeleton } from "@/components/products/ProductsContentSkeleton";
-import { getCachedDistricts, getCachedShopsAll } from "@/lib/data/cached-queries";
+import { getCachedShopsAll } from "@/lib/data/cached-queries";
+import { listRegions } from "@/lib/data/regions";
+import { listServices } from "@/lib/data/services";
 
 export const metadata: Metadata = {
-  title: "Խանութներ",
-  description: "Ընտրիր barber shop-ը ֆիլտրերով՝ ըստ թաղամասի և ծառայության:",
+  title: "Վարսավիրանոցներ",
+  description: "Ընտրիր barber shop-ը ֆիլտրերով՝ ըստ մարզի, շրջանի և ծառայության:",
 };
 
 export const dynamic = "force-dynamic";
 
 export default async function ProductsPage() {
-  const [shops, districts] = await Promise.all([
+  const [shops, regions, services] = await Promise.all([
     getCachedShopsAll(),
-    getCachedDistricts(),
+    listRegions(),
+    listServices(),
   ]);
 
   return (
     <Container className="flex flex-col gap-8 py-12 sm:py-16">
-      <SectionHeading
-        eyebrow="Խանութներ"
-        title="Գտիր քո barber shop-ը"
-        description="Օգտագործիր ֆիլտրերը՝ ճիշտ վայրն ու ծառայությունը գտնելու համար:"
-      />
+      <h1 className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+        Վարսավիրանոցներ
+      </h1>
 
       <Suspense fallback={<ProductsContentSkeleton />}>
-        <ProductsView shops={shops} districts={districts} />
+        <ProductsView
+          shops={shops}
+          regions={regions}
+          services={services}
+        />
       </Suspense>
     </Container>
   );

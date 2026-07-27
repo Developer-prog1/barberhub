@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { BookingNotifyToast } from "@/components/dashboard/barber/BookingNotifyToast";
 import type { NavItem } from "@/components/dashboard/Sidebar";
+import { useBookingNotifications } from "@/hooks/use-booking-notifications";
+
+const BOOKINGS_HREF = "/dashboard/barber";
 
 interface BarberDashboardShellProps {
   readonly items: readonly NavItem[];
@@ -16,12 +20,23 @@ export function BarberDashboardShell({
 }: BarberDashboardShellProps) {
   const router = useRouter();
   const [subtitle, setSubtitle] = useState("");
+  const { pendingCount, toast, dismissToast } = useBookingNotifications();
+
+  const navItems = useMemo(
+    () =>
+      items.map((item) =>
+        item.href === BOOKINGS_HREF
+          ? { ...item, badge: pendingCount > 0 ? pendingCount : undefined }
+          : item,
+      ),
+    [items, pendingCount],
+  );
 
   useEffect(() => {
-    for (const item of items) {
+    for (const item of navItems) {
       router.prefetch(item.href);
     }
-  }, [items, router]);
+  }, [navItems, router]);
 
   useEffect(() => {
     let cancelled = false;
@@ -40,7 +55,10 @@ export function BarberDashboardShell({
   }, []);
 
   return (
-    <DashboardShell title="Վարսավիր" subtitle={subtitle} items={items}>
+    <DashboardShell title="Վարսավիր" subtitle={subtitle} items={navItems}>
+      {toast ? (
+        <BookingNotifyToast message={toast} onDismiss={dismissToast} />
+      ) : null}
       {children}
     </DashboardShell>
   );

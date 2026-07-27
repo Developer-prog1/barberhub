@@ -18,14 +18,6 @@ enum EntityStatus {
   active
 }
 
-enum ServiceType {
-  haircut
-  beard
-  shave
-  kids
-  styling
-}
-
 enum MembershipStatus {
   pending
   confirmed
@@ -48,6 +40,9 @@ model User {
   email        String      @unique
   passwordHash String
   role         Role
+  firstName    String      @default("")
+  lastName     String      @default("")
+  phone        String      @default("")
   createdAt    DateTime    @default(now())
   shop         BarberShop?
   barber       Barber?
@@ -76,7 +71,8 @@ model BarberShop {
   coverImageId String?
   imageUrl     String? // external fallback (used until an image is uploaded)
   coverImageUrl String?
-  services     ServiceType[]
+  /// Service catalog slugs offered by this shop.
+  services     String[]
   rating       Float         @default(5)
   status       EntityStatus  @default(active)
   createdAt    DateTime      @default(now())
@@ -141,11 +137,14 @@ model WorkingHours {
 }
 
 model ServiceDuration {
-  id       String      @id @default(cuid())
-  barber   Barber      @relation(fields: [barberId], references: [id], onDelete: Cascade)
-  barberId String
-  service  ServiceType
-  minutes  Int
+  id        String @id @default(cuid())
+  barber    Barber @relation(fields: [barberId], references: [id], onDelete: Cascade)
+  barberId  String
+  /// Service catalog slug.
+  service   String
+  minutes   Int
+  /// Price in Armenian dram (AMD).
+  priceDram Int    @default(0)
 
   @@unique([barberId, service])
 }
@@ -154,12 +153,13 @@ model Booking {
   id              String        @id @default(cuid())
   barber          Barber        @relation(fields: [barberId], references: [id], onDelete: Cascade)
   barberId        String
-  services        ServiceType[]
+  /// Service catalog slugs.
+  services        String[]
   startsAt        DateTime
   durationMinutes Int
   clientName      String
   clientPhone     String
-  status          BookingStatus @default(pending)
+  status          BookingStatus @default(accepted)
   createdByBarber Boolean       @default(false)
   createdAt       DateTime      @default(now())
 
@@ -185,6 +185,31 @@ model ContactMessage {
   contact   String
   message   String
   createdAt DateTime @default(now())
+}
+
+/// Two-level location tree: marz (parentId=null) → district/city (parentId set).
+model Region {
+  id        String   @id @default(cuid())
+  name      String
+  parentId  String?
+  parent    Region?  @relation("RegionTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children  Region[] @relation("RegionTree")
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@unique([parentId, name])
+  @@index([parentId])
+}
+
+/// Platform-wide service catalog — admin manages; shops pick from this list.
+model ServiceCatalog {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  name             String   @unique
+  sortOrder        Int      @default(0)
+  defaultMinutes   Int      @default(30)
+  defaultPriceDram Int      @default(0)
+  createdAt        DateTime @default(now())
 }
 
 model HeroSlide {

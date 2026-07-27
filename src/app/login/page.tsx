@@ -12,7 +12,7 @@ export default function LoginPage() {
       <SectionHeading
         eyebrow="Հաշիվ"
         title="Մուտք գործիր"
-        description="Մուտք գործիր որպես խանութի տեր կամ վարսավիր:"
+        description="Մուտք գործիր որպես վարսավիրանոցի տեր կամ վարսավիր:"
         align="center"
       />
       <Suspense fallback={null}>

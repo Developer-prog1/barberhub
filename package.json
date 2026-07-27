@@ -14,6 +14,8 @@
     "db:seed": "prisma db seed",
     "db:admin": "tsx prisma/ensure-admin.ts",
     "db:hero": "tsx prisma/ensure-hero.ts",
+    "db:regions": "tsx prisma/ensure-regions.ts",
+    "db:services": "tsx prisma/ensure-services.ts",
     "db:studio": "prisma studio"
   },
   "prisma": {
