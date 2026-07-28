@@ -20,7 +20,7 @@ export function ShopCard({ shop }: ShopCardProps) {
           src={shop.imageUrl}
           alt={shop.name}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-scrim/90 to-transparent" />
