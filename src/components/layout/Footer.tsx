@@ -1,46 +1,111 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/layout/BrandLogo";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { SITE_NAME, SITE_TAGLINE } from "@/lib/constants";
+import { SITE_BRAND, SITE_CONTACT, SITE_TAGLINE } from "@/lib/constants";
 
 const YEAR = new Date().getFullYear();
 
+const NAV_LINKS = [
+  { href: "/", label: "Գլխավոր" },
+  { href: "/products", label: "Սրահներ" },
+  { href: "/#features", label: "Ծառայություններ" },
+  { href: "/contact", label: "Կապ" },
+] as const;
+
+const USEFUL_LINKS = [
+  { href: "/contact", label: "Հաճախ տրվող հարցեր" },
+  { href: "/contact", label: "Օգտագործման պայմաններ" },
+  { href: "/contact", label: "Գաղտնիության քաղաքականություն" },
+] as const;
+
+const SOCIAL_LINKS = [
+  { href: "https://facebook.com", label: "Facebook", icon: "f" },
+  { href: "https://instagram.com", label: "Instagram", icon: "in" },
+  { href: "https://t.me", label: "Telegram", icon: "tg" },
+  { href: "https://tiktok.com", label: "TikTok", icon: "tt" },
+] as const;
+
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-line/70 bg-ink-soft">
-      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="flex flex-col gap-3">
-          <span className="font-display text-lg font-semibold text-gold">
-            {SITE_NAME}
-          </span>
-          <p className="max-w-xs text-sm text-muted">{SITE_TAGLINE}</p>
+    <footer className="mt-auto border-t border-line bg-ink-soft">
+      <Container className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-col gap-5">
+          <BrandLogo />
+          <p className="max-w-xs text-sm leading-relaxed text-muted">
+            {SITE_TAGLINE}
+          </p>
+          <div className="flex gap-2">
+            {SOCIAL_LINKS.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.label}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-cream text-[0.65rem] font-semibold uppercase text-ink transition-opacity hover:opacity-80"
+              >
+                {item.icon}
+              </a>
+            ))}
+          </div>
         </div>
 
-        <nav className="flex flex-col gap-2 text-sm text-muted">
-          <span className="mb-1 font-medium text-cream">Նավիգացիա</span>
-          <Link href="/" prefetch className="hover:text-gold">Գլխավոր</Link>
-          <Link href="/products" prefetch className="hover:text-gold">Վարսավիրանոցներ</Link>
-          <Link href="/contact" prefetch className="hover:text-gold">Կապ</Link>
+        <nav className="flex flex-col gap-2.5 text-sm text-muted">
+          <span className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-cream">
+            Նավիգացիա
+          </span>
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href + link.label}
+              href={link.href}
+              prefetch
+              className="hover:text-gold"
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="flex flex-col gap-2 text-sm text-muted">
-          <span className="mb-1 font-medium text-cream">Կոնտակտ</span>
-          <a href="tel:+37410000000" className="hover:text-gold">+374 10 000 000</a>
-          <a href="mailto:hello@lordblade.am" className="hover:text-gold">
-            hello@lordblade.am
+        <nav className="flex flex-col gap-2.5 text-sm text-muted">
+          <span className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-cream">
+            Օգտակար
+          </span>
+          {USEFUL_LINKS.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              prefetch
+              className="hover:text-gold"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <a href={SITE_CONTACT.phoneHref} className="hover:text-gold">
+            {SITE_CONTACT.phone}
           </a>
-          <span>Աբովյան 12, Երևան</span>
-        </div>
+        </nav>
 
-        <div className="flex flex-col gap-2 text-sm text-muted">
-          <span className="mb-1 font-medium text-cream">Աշխատաժամ</span>
-          <span>Երկ–Շաբ՝ 10:00–20:00</span>
-          <span>Կիրակի՝ փակ</span>
+        <div className="flex flex-col gap-4">
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-cream">
+            Միացիր հարթակին
+          </span>
+          <p className="text-sm leading-relaxed text-muted">
+            Գրանցիր քո սրահը և ստացիր առցանց ամրագրումներ։
+          </p>
+          <Button
+            href="/register"
+            size="md"
+            className="w-fit !rounded-md !bg-cream !text-ink text-xs font-semibold uppercase tracking-wide hover:!opacity-90"
+          >
+            Գրանցվել սրահում
+          </Button>
         </div>
       </Container>
 
-      <div className="border-t border-line/70">
+      <div className="border-t border-line">
         <Container className="py-5 text-center text-xs text-muted">
-          © {YEAR} {SITE_NAME}. Բոլոր իրավունքները պաշտպանված են.
+          © {YEAR} {SITE_BRAND}.am Բոլոր իրավունքները պաշտպանված են։
         </Container>
       </div>
     </footer>

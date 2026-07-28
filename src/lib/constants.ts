@@ -91,8 +91,19 @@ export const DEFAULT_REGION_TREE: readonly DefaultRegionNode[] = [
 export const DEFAULT_REGIONS = DEFAULT_REGION_TREE.map((node) => node.name);
 
 export const SITE_NAME = "BarberHub";
+export const SITE_BRAND = "BarberHub";
+export const SITE_BRAND_SUBTITLE = "STYLE & CONFIDENCE";
 export const SITE_TAGLINE =
   "Քաղաքի բոլոր արհեստավարժ BarberShop-երը մեկ տեղում";
+
+export const SITE_CONTACT = {
+  phone: "+374 99 123456",
+  phoneHref: "tel:+37499123456",
+  email: "info@barbershop.am",
+  emailHref: "mailto:info@barbershop.am",
+  address: "Երևան, Հայաստան",
+  hours: "Ամեն օր 09:00 – 22:00",
+} as const;
 
 /** Hero carousel background images (rotated on the home page). */
 export const HERO_IMAGES: readonly string[] = [
